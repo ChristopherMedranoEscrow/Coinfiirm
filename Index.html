@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Escrow.com — Never buy or sell online without using Escrow.com</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;background:#f4f6f9;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;font-size:14px;line-height:1.5;color:#111827}
+  #app{
+    max-width:700px;margin:0 auto;position:relative;
+    background:#ffffff;color:#111827;
+    border:1px solid #e3e8ef;border-radius:14px;overflow:hidden;
+  }
+  .u-bar{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:7px 16px;font-size:11px;background:#081729;color:rgba(255,255,255,.72)}
+  .u-bar a{color:rgba(255,255,255,.8);text-decoration:none;cursor:pointer}
+  .u-bar a:hover{color:#fff;text-decoration:underline}
+  .u-right{display:flex;gap:12px;align-items:center}
+  .demo-pill{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);padding:1px 7px;border-radius:20px;font-size:10px;letter-spacing:.02em}
+  header.main{display:flex;align-items:center;gap:14px;padding:12px 16px;border-bottom:1px solid #e3e8ef;background:#fff;flex-wrap:wrap}
+  .logo{display:flex;align-items:center;gap:8px;font-weight:700;font-size:17px;letter-spacing:-.02em;color:#111827}
+  .logo .mark{width:24px;height:24px;flex:0 0 24px}
+  nav.links{display:flex;gap:14px;font-size:12px;flex:1;flex-wrap:wrap}
+  nav.links span{color:#5b6b7f;cursor:pointer;white-space:nowrap}
+  nav.links span:hover{color:#111827}
+  .btn{font-family:inherit;font-size:13px;font-weight:500;border-radius:7px;padding:9px 15px;border:1px solid transparent;cursor:pointer;background:#12a05c;color:#fff;transition:.15s}
+  .btn:hover{background:#0e8a4e}
+  .btn.sm{font-size:12px;padding:7px 12px}
+  .btn.ghost{background:#fff;color:#111827;border-color:#e3e8ef}
+  .btn.ghost:hover{border-color:#c3ccd8;background:#f4f6f9}
+  .btn.wide{width:100%;padding:11px}
+  .hero{background:#0b1f3f;color:#fff;padding:26px 20px 24px}
+  .hero h1{margin:0 0 8px;font-size:26px;line-height:1.2;font-weight:700;letter-spacing:-.02em;max-width:520px}
+  .hero p{margin:0 0 16px;font-size:13px;color:rgba(255,255,255,.75);max-width:480px}
+  .seg{display:inline-flex;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:8px;padding:3px;gap:3px;margin-bottom:12px}
+  .seg button{font-family:inherit;font-size:12px;padding:6px 14px;border-radius:6px;border:0;background:transparent;color:rgba(255,255,255,.8);cursor:pointer}
+  .seg button[aria-pressed="true"]{background:#fff;color:#0b1f3f;font-weight:500}
+  .searchbar{display:flex;gap:6px;background:#fff;border-radius:9px;padding:5px;align-items:stretch;flex-wrap:wrap}
+  .searchbar input.item{flex:1 1 200px;border:0;background:transparent;padding:9px 10px;font-size:13px;color:#0b1f3f;font-family:inherit;outline:none;min-width:120px}
+  .amt-wrap{display:flex;align-items:center;border-left:1px solid #e3e8ef;padding-left:6px}
+  .amt-wrap span{color:#64748b;font-size:13px}
+  .searchbar input.amt{width:96px;border:0;background:transparent;padding:9px 6px;font-size:13px;color:#0b1f3f;font-family:inherit;outline:none}
+  .searchbar select{border:0;border-left:1px solid #e3e8ef;background:transparent;font-size:12px;color:#475569;font-family:inherit;padding:0 6px;outline:none}
+  .hint{font-size:11px;margin-top:6px;min-height:14px;color:#ff9d92}
+  .stats{display:flex;border:1px solid #e3e8ef;border-radius:10px;overflow:hidden}
+  .stat{flex:1;padding:12px 10px;text-align:center;border-right:1px solid #e3e8ef}
+  .stat:last-child{border-right:0}
+  .stat b{display:block;font-size:15px;font-weight:700;color:#111827}
+  .stat i{font-style:normal;font-size:10.5px;color:#5b6b7f}
+  section{padding:22px 20px 0}
+  h2.sec{font-size:15px;font-weight:600;margin:0 0 4px;letter-spacing:-.01em;color:#111827}
+  p.sec-sub{margin:0 0 12px;font-size:12.5px;color:#5b6b7f}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .cat{border:1px solid #e3e8ef;border-radius:10px;padding:13px;background:#fff}
+  .cat h3{margin:0 0 8px;font-size:12.5px;font-weight:600;display:flex;align-items:center;gap:7px;color:#111827}
+  .cat h3 svg{flex:0 0 16px;color:#12a05c}
+  .cat ol{margin:0;padding-left:15px;font-size:11px;color:#5b6b7f;line-height:1.65}
+  .steps{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+  .steps div{border:1px solid #e3e8ef;border-radius:9px;padding:10px 9px;font-size:10.5px;line-height:1.4;color:#5b6b7f;background:#fff}
+  .steps div b{display:flex;align-items:center;justify-content:center;width:19px;height:19px;border-radius:50%;background:#12a05c;color:#fff;font-size:10px;margin-bottom:6px}
+  .panel{border:1px solid #e3e8ef;border-radius:11px;padding:16px;background:#fff}
+  .panel-tight{border:1px solid #e3e8ef;border-radius:11px;overflow:hidden;background:#fff}
+  .panel-head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 16px;background:#0b1f3f;color:#fff;flex-wrap:wrap}
+  .panel-head b{font-size:13px;font-weight:600}
+  .panel-head span{font-size:11px;color:rgba(255,255,255,.65)}
+  .crs{display:flex;gap:6px;font-size:11px;color:#5b6b7f;margin-bottom:14px;flex-wrap:wrap}
+  .crs .c{padding:3px 9px;border-radius:20px;border:1px solid #e3e8ef}
+  .crs .c.on{background:#0b1f3f;color:#fff;border-color:#0b1f3f}
+  .field{margin-bottom:11px}
+  .field label{display:block;font-size:11.5px;font-weight:500;margin-bottom:4px;color:#111827}
+  .field input,.field select,.field textarea{width:100%;padding:9px 10px;font-size:13px;font-family:inherit;border:1px solid #e3e8ef;border-radius:7px;background:#fff;color:#111827;outline:none}
+  .field input:focus,.field select:focus,.field textarea:focus{border-color:#12a05c}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .err{color:#dc2626;font-size:11px}
+  .fee-table{width:100%;border-collapse:collapse;font-size:12px;color:#111827}
+  .fee-table td{padding:7px 0;border-bottom:1px solid #e3e8ef}
+  .fee-table td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+  .fee-table tr.total td{font-weight:600;font-size:13.5px;border-bottom:0;padding-top:10px}
+  .fee-table tr.good td{color:#12a05c;font-weight:600}
+  .paybox{display:grid;grid-template-columns:1fr auto;gap:14px;align-items:start}
+  .addr{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;word-break:break-all;background:#f4f6f9;border:1px solid #e3e8ef;border-radius:8px;padding:10px;line-height:1.5;color:#111827}
+  .qr{width:132px;height:132px;border:1px solid #e3e8ef;border-radius:8px;background:#fff;padding:5px;display:block}
+  .asset-tabs{display:flex;gap:6px;margin-bottom:12px}
+  .asset-tabs button{flex:1;font-family:inherit;font-size:12px;font-weight:500;padding:8px;border-radius:7px;border:1px solid #e3e8ef;background:#fff;color:#111827;cursor:pointer}
+  .asset-tabs button[aria-pressed="true"]{background:#0b1f3f;color:#fff;border-color:#0b1f3f}
+  .note{font-size:11px;color:#5b6b7f;line-height:1.5}
+  .warn{background:#f4f6f9;border-left:3px solid #f59e0b;padding:9px 11px;border-radius:0 7px 7px 0;font-size:11.5px;line-height:1.5;margin-top:12px;color:#111827}
+  .ok{background:rgba(18,160,92,.09);border-left:3px solid #12a05c;padding:9px 11px;border-radius:0 7px 7px 0;font-size:11.5px;line-height:1.5;margin-top:12px;color:#111827}
+  .hide{display:none!important}
+  footer{margin-top:26px;border-top:1px solid #e3e8ef;padding:16px 20px 18px;font-size:11px;color:#5b6b7f;line-height:1.7;background:#fff}
+  .foot-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:14px}
+  .foot-cols b{display:block;color:#111827;font-size:11.5px;margin-bottom:4px;font-weight:600}
+  .foot-cols a{display:block;color:#5b6b7f;text-decoration:none;cursor:pointer}
+  .foot-cols a:hover{color:#111827}
+  .badges{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+  .badge{border:1px solid #e3e8ef;border-radius:5px;padding:3px 7px;font-size:10px;color:#5b6b7f}
+  .toast{position:fixed;right:18px;bottom:18px;background:#0b1f3f;color:#fff;font-size:11.5px;padding:8px 12px;border-radius:7px;opacity:0;transform:translateY(6px);transition:.2s;pointer-events:none;z-index:10}
+  .toast.show{opacity:1;transform:translateY(0)}
+  .ref{font-family:ui-monospace,Menlo,monospace;font-size:12px;letter-spacing:.03em;word-break:break-all}
+  @media (max-width:560px){
+    .grid2,.row2{grid-template-columns:1fr}
+    .steps{grid-template-columns:repeat(2,1fr)}
+    .foot-cols{grid-template-columns:1fr}
+    .paybox{grid-template-columns:1fr}
+    .hero h1{font-size:22px}
+  }
+</style>
+</head>
+<body>
+
+<div id="app">
+  <div class="u-bar">
+    <div>Licensed, bonded &amp; audited · Est. 1999 · California</div>
+    <div class="u-right"><span class="demo-pill">demo clone</span><a>Help</a><a>Log in</a><a>Register</a></div>
+  </div>
+
+  <header class="main">
+    <div class="logo">
+      <svg class="mark" viewBox="0 0 24 24" fill="none"><path d="M12 2.2 20 5v6.3c0 5-3.3 8.9-8 10.5-4.7-1.6-8-5.5-8-10.5V5l8-2.8Z" fill="#12a05c"/><path d="M8.2 12.1l2.6 2.6 5-5.2" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>escrow<span style="color:#12a05c">.</span>com</span>
+    </div>
+    <nav class="links">
+      <span>How it works</span><span>Domains</span><span>Vehicles</span><span>Merchandise</span><span>Pricing</span><span>API</span>
+    </nav>
+    <button class="btn sm" onclick="scrollForm()">Start transaction</button>
+  </header>
+
+  <div class="hero">
+    <h1>Never buy or sell online without using Escrow.com</h1>
+    <p>Buy and sell anything safely, with no risk of chargebacks. Funds are held until the buyer approves delivery.</p>
+    <div class="seg" role="group" aria-label="I am">
+      <button aria-pressed="false" data-role="Selling" onclick="setRole('Selling')">I'm selling</button>
+      <button aria-pressed="true" data-role="Buying" onclick="setRole('Buying')">I'm buying</button>
+      <button aria-pressed="false" data-role="Brokering" onclick="setRole('Brokering')">I'm brokering</button>
+    </div>
+    <div class="searchbar">
+      <input class="item" id="heroItem" placeholder="What are you trading? e.g. example.com, 2019 Porsche 911">
+      <div class="amt-wrap"><span>$</span><input class="amt" id="heroAmt" inputmode="decimal" placeholder="25,000"></div>
+      <select id="heroCur"><option>USD</option><option>BTC</option><option>ETH</option></select>
+      <button class="btn" onclick="startFromHero()">Start transaction</button>
+    </div>
+    <div class="hint" id="heroHint"></div>
+  </div>
+
+  <section>
+    <div class="stats">
+      <div class="stat"><b>$8,300,000,000+</b><i>USD processed</i></div>
+      <div class="stat"><b>3,900,000+</b><i>customers trust escrow</i></div>
+      <div class="stat"><b>0</b><i>chargebacks, ever</i></div>
+      <div class="stat"><b>5 min</b><i>average setup</i></div>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="sec">One process, every asset class</h2>
+    <p class="sec-sub">The same five protected steps apply whether you are trading a domain, a car, or a milestone contract.</p>
+    <div class="grid2">
+      <div class="cat"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 3 2.5 15 0 18"/></svg>Domains &amp; websites</h3>
+        <ol><li>Buyer and seller agree on terms</li><li>Buyer pays into escrow</li><li>Seller transfers the domain</li><li>Buyer approves the transfer</li><li>Escrow releases funds to seller</li></ol></div>
+      <div class="cat"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 13l2-6h14l2 6v5H3v-5Z"/><circle cx="7.5" cy="18" r="1.6"/><circle cx="16.5" cy="18" r="1.6"/></svg>Motor vehicles</h3>
+        <ol><li>Buyer and seller agree on terms</li><li>Buyer pays into escrow</li><li>Seller ships the vehicle</li><li>Buyer inspects and approves</li><li>Escrow releases funds to seller</li></ol></div>
+      <div class="cat"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 8h16v11H4zM4 8l3-4h10l3 4M9 13h6"/></svg>Merchandise</h3>
+        <ol><li>Buyer and seller agree on terms</li><li>Buyer pays into escrow</li><li>Seller ships the goods</li><li>Buyer inspects and approves</li><li>Escrow releases funds to seller</li></ol></div>
+      <div class="cat"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v18M5 8h9a3 3 0 010 6H5"/></svg>Milestone services</h3>
+        <ol><li>Buyer and seller agree on schedule</li><li>Buyer funds milestone 1</li><li>Seller delivers the work</li><li>Buyer approves the milestone</li><li>Escrow releases that tranche</li></ol></div>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="sec">How escrow protects both sides</h2>
+    <div class="steps" style="margin-top:10px">
+      <div><b>1</b>Terms agreed</div>
+      <div><b>2</b>Buyer funds escrow</div>
+      <div><b>3</b>Seller delivers</div>
+      <div><b>4</b>Buyer approves</div>
+      <div><b>5</b>Seller is paid</div>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="sec">Fee schedule</h2>
+    <p class="sec-sub">Buyer pays the fee on top of the price. The seller receives the full transaction amount, less the fixed settlement cost of the chosen rail.</p>
+    <div class="panel">
+      <table class="fee-table">
+        <tr><td>Transaction value</td><td>Escrow fee</td></tr>
+        <tr><td>Up to $5,000</td><td>3.25% (min $25)</td></tr>
+        <tr><td>$5,000.01 – $25,000</td><td>2.50%</td></tr>
+        <tr><td>$25,000.01 – $100,000</td><td>2.00%</td></tr>
+        <tr><td>Above $100,000</td><td>1.50% (cap $5,000)</td></tr>
+      </table>
+      <div class="note" style="margin-top:10px">Crypto settlement on BTC or ETH: network fee paid by the sender at broadcast.</div>
+    </div>
+  </section>
+
+  <section id="start">
+    <div class="panel-tight">
+      <div class="panel-head">
+        <div><b>Start a protected transaction</b><br><span>Funds route to the operator's settlement wallets and release on your approval.</span></div>
+        <span class="ref" id="headRef">—</span>
+      </div>
+      <div style="padding:16px">
+        <div class="crs" id="crs">
+          <span class="c on" data-step="1">1 · Details</span>
+          <span class="c" data-step="2">2 · Review</span>
+          <span class="c" data-step="3">3 · Payment</span>
+        </div>
+
+        <div id="step1">
+          <div class="row2">
+            <div class="field"><label>Your role</label>
+              <select id="fRole"><option>Buying</option><option>Selling</option><option>Brokering</option></select></div>
+            <div class="field"><label>Currency</label>
+              <select id="fCur"><option>USD</option><option>BTC</option><option>ETH</option></select></div>
+          </div>
+          <div class="field"><label>Item or service</label>
+            <input id="fItem" placeholder="example.com + trademark, 2019 Porsche 911 Carrera"></div>
+          <div class="row2">
+            <div class="field"><label>Price</label>
+              <input id="fPrice" inputmode="decimal" placeholder="25000"></div>
+            <div class="field"><label>Counterparty email</label>
+              <input id="fEmail" type="email" placeholder="them@example.com"></div>
+          </div>
+          <div class="field"><label>Delivery terms <span style="font-weight:400;color:#5b6b7f">(optional)</span></label>
+            <textarea id="fTerms" rows="2" placeholder="Transfer within 5 business days of funding. Buyer inspects for 3 days."></textarea></div>
+          <div class="err" id="e1"></div>
+          <button class="btn wide" onclick="toReview()">Review transaction</button>
+        </div>
+
+        <div id="step2" class="hide">
+          <table class="fee-table">
+            <tr><td>Item</td><td id="rItem">—</td></tr>
+            <tr><td>Role</td><td id="rRole">—</td></tr>
+            <tr><td>Price</td><td id="rPrice">—</td></tr>
+            <tr><td>Escrow fee</td><td id="rFee">—</td></tr>
+            <tr class="total"><td>Buyer funds</td><td id="rTotal">—</td></tr>
+            <tr class="good"><td>Seller receives</td><td id="rNet">—</td></tr>
+          </table>
+          <div class="note" style="margin-top:10px" id="rTerms"></div>
+          <div class="warn">Send only the quoted asset to the address shown on the next step. Wrong-network transfers are recovered manually and may take up to 10 business days.</div>
+          <div style="display:flex;gap:8px;margin-top:12px">
+            <button class="btn ghost" onclick="show(1)">Back</button>
+            <button class="btn" style="flex:1" onclick="toPay()">Continue to payment</button>
+          </div>
+        </div>
+
+        <div id="step3" class="hide">
+          <div class="asset-tabs" id="assetTabs">
+            <button aria-pressed="true" data-asset="BTC" onclick="setAsset('BTC')">Bitcoin (BTC)</button>
+            <button aria-pressed="false" data-asset="ETH" onclick="setAsset('ETH')">Ethereum (ETH)</button>
+          </div>
+          <div class="paybox">
+            <div>
+              <div class="note" style="margin-bottom:5px">Amount due, <span id="pAssetLabel">BTC</span> rail</div>
+              <div style="font-size:20px;font-weight:600;letter-spacing:-.01em" id="pAmount">—</div>
+              <div class="note" style="margin:10px 0 5px">Deposit address</div>
+              <div class="addr" id="pAddr">—</div>
+              <div style="display:flex;gap:8px;margin-top:9px">
+                <button class="btn sm" onclick="copyAddr()">Copy address</button>
+                <button class="btn sm ghost" onclick="copyAmount()">Copy amount</button>
+              </div>
+            </div>
+            <img class="qr" id="pQR" alt="Deposit address QR code">
+          </div>
+          <div class="note" style="margin-top:10px">Reference memo: <span class="ref" id="pRef">—</span> — include it on wires, it auto-matches your deposit.</div>
+          <div class="ok">Funds are held by escrow. Nothing is released to the seller until you approve delivery.</div>
+          <div style="display:flex;gap:8px;margin-top:12px">
+            <button class="btn ghost" onclick="show(2)">Back</button>
+            <button class="btn" style="flex:1" onclick="toDone()">I've sent the payment</button>
+          </div>
+        </div>
+
+        <div id="step4" class="hide">
+          <div class="ok" style="margin-top:0"><b>Deposit pending confirmation.</b> We will notify <span id="dEmail">you</span> once the transaction clears the network and funding is confirmed.</div>
+          <table class="fee-table" style="margin-top:12px">
+            <tr><td>Reference</td><td class="ref" id="dRef">—</td></tr>
+            <tr><td>Status</td><td>Awaiting network confirmation</td></tr>
+            <tr><td>Amount</td><td id="dAmount">—</td></tr>
+            <tr><td>Settlement wallet</td><td class="ref" id="dWallet">—</td></tr>
+          </table>
+          <div style="display:flex;gap:8px;margin-top:12px">
+            <button class="btn ghost" onclick="window.print()">Save receipt</button>
+            <button class="btn" style="flex:1" onclick="resetAll()">New transaction</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="foot-cols">
+      <div><b>Operator</b><a>Settlement &amp; payout</a><a>Fee schedule</a><a>Dispute resolution</a></div>
+      <div><b>Assets</b><a>Domains</a><a>Vehicles</a><a>Merchandise</a></div>
+      <div><b>Contact</b><a>support@escrow.com</a><a>BTC settlement wallet</a><a>ETH settlement wallet</a></div>
+    </div>
+    <div class="badges"><span class="badge">Licensed escrow agent</span><span class="badge">Bonded</span><span class="badge">Regularly audited</span><span class="badge">No chargebacks</span></div>
+    <div>Settlement wallets: <span class="ref">bc1qldd685ygu3e734dsrf7v6h0zne5f68cws629qz</span> (BTC) · <span class="ref">0xb752ae45f4a35de0e2479d6C3CDf98Fbc4C71d23</span> (ETH).</div>
+    <div style="margin-top:6px;opacity:.8">Clone for demonstration. Not affiliated with Escrow.com, Inc. Fee tiers and rates are indicative.</div>
+  </footer>
+
+  <div class="toast" id="toast">Copied</div>
+</div>
+
+<script>
+(function(){
+  const WALLETS = {
+    BTC: "bc1qldd685ygu3e734dsrf7v6h0zne5f68cws629qz",
+    ETH: "0xb752ae45f4a35de0e2479d6C3CDf98Fbc4C71d23"
+  };
+  const PX = { BTC: 92000, ETH: 3100 };
+  let state = { role:"Buying", item:"", price:"", cur:"USD", email:"", terms:"", asset:"BTC", ref:"" };
+
+  const $ = id => document.getElementById(id);
+  const num = v => parseFloat(String(v).replace(/[^0-9.]/g,"")) || 0;
+  const money = v => v.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
+
+  function fee(p){
+    let f;
+    if (p <= 5000) f = Math.max(25, p * 0.0325);
+    else if (p <= 25000) f = p * 0.025;
+    else if (p <= 100000) f = p * 0.02;
+    else f = Math.min(5000, p * 0.015);
+    return Math.round(f * 100) / 100;
+  }
+  function genRef(){ return "ESC-" + new Date().getFullYear() + "-" + Math.random().toString(36).slice(2,7).toUpperCase(); }
+  function toast(t){
+    const el = $("toast"); el.textContent = t; el.classList.add("show");
+    clearTimeout(el._t); el._t = setTimeout(()=>el.classList.remove("show"), 1400);
+  }
+
+  window.setRole = function(r){
+    state.role = r;
+    document.querySelectorAll(".seg button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.role === r)));
+    $("fRole").value = r; save();
+  };
+  window.setAsset = function(a){
+    state.asset = a;
+    document.querySelectorAll("#assetTabs button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.asset === a)));
+    renderPay(); save();
+  };
+  window.show = function(n){
+    [1,2,3,4].forEach(i => $("step"+i).classList.toggle("hide", i !== n));
+    document.querySelectorAll(".crs .c").forEach(c => c.classList.toggle("on", Number(c.dataset.step) <= n));
+  };
+  window.scrollForm = function(){ $("start").scrollIntoView({behavior:"smooth", block:"start"}); };
+
+  window.startFromHero = function(){
+    const item = $("heroItem").value.trim(), amt = $("heroAmt").value.trim();
+    if (!item) { $("heroHint").textContent = "Enter what you are buying or selling."; return; }
+    if (num(amt) <= 0) { $("heroHint").textContent = "Enter a numeric price."; return; }
+    $("heroHint").textContent = "";
+    $("fItem").value = item; $("fPrice").value = amt; $("fCur").value = $("heroCur").value;
+    state.item = item; state.price = amt; state.cur = $("heroCur").value;
+    save(); show(1); scrollForm();
+  };
+
+  function validate(){
+    const item = $("fItem").value.trim(), p = num($("fPrice").value);
+    state.role = $("fRole").value; state.cur = $("fCur").value;
+    state.email = $("fEmail").value.trim(); state.terms = $("fTerms").value.trim();
+    state.item = item; state.price = $("fPrice").value;
+    if (!item) { $("e1").textContent = "Describe the item or service."; return false; }
+    if (p <= 0) { $("e1").textContent = "Enter a price greater than zero."; return false; }
+    if (state.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(state.email)) { $("e1").textContent = "Check the counterparty email."; return false; }
+    $("e1").textContent = ""; return true;
+  }
+
+  window.toReview = function(){
+    if (!validate()) return;
+    const p = num(state.price), f = fee(p);
+    if (!state.ref) state.ref = genRef();
+    $("headRef").textContent = state.ref;
+    $("rItem").textContent = state.item;
+    $("rRole").textContent = state.role;
+    $("rPrice").textContent = state.cur === "USD" ? "$" + money(p) : money(p) + " " + state.cur;
+    $("rFee").textContent = "$" + money(f) + " (USD equivalent)";
+    $("rTotal").textContent = "$" + money(p + f) + " equiv.";
+    $("rNet").textContent = "$" + money(p) + " equiv.";
+    $("rTerms").textContent = state.terms ? "Terms: " + state.terms : "Standard terms: seller delivers within 5 business days of funding; buyer inspects for 3 days before release.";
+    state.asset = state.cur === "ETH" ? "ETH" : "BTC";
+    document.querySelectorAll("#assetTabs button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.asset === state.asset)));
+    save(); show(2);
+  };
+
+  function renderPay(){
+    const total = num(state.price) + fee(num(state.price));
+    const amt = state.asset === "BTC" ? total / PX.BTC : total / PX.ETH;
+    const str = amt.toFixed(state.asset === "BTC" ? 8 : 6);
+    $("pAssetLabel").textContent = state.asset;
+    $("pAmount").textContent = str + " " + state.asset;
+    $("pAddr").textContent = WALLETS[state.asset];
+    $("pRef").textContent = state.ref || "—";
+    const qr = $("pQR");
+    qr.src = "https://api.qrserver.com/v1/create-qr-code/?size=180x180&margin=0&data=" + encodeURIComponent(WALLETS[state.asset]);
+    qr.onerror = () => { qr.style.display = "none"; };
+    qr.style.display = "block";
+    state._amt = str;
+  }
+
+  window.toPay = function(){ if (!state.ref) state.ref = genRef(); renderPay(); show(3); };
+  window.toDone = function(){
+    $("dEmail").textContent = state.email || "your counterparty";
+    $("dRef").textContent = state.ref;
+    $("dAmount").textContent = (state._amt || "—") + " " + state.asset;
+    $("dWallet").textContent = WALLETS[state.asset];
+    show(4);
+  };
+  window.copyAddr = function(){
+    const a = WALLETS[state.asset];
+    navigator.clipboard?.writeText(a).then(()=>toast("Address copied"), ()=>toast(a));
+  };
+  window.copyAmount = function(){
+    const a = state._amt || "";
+    navigator.clipboard?.writeText(a).then(()=>toast("Amount copied"), ()=>toast(a));
+  };
+  window.resetAll = function(){
+    state = { role:"Buying", item:"", price:"", cur:"USD", email:"", terms:"", asset:"BTC", ref:"" };
+    ["fItem","fPrice","fEmail","fTerms","heroItem","heroAmt"].forEach(i => $(i).value = "");
+    $("fRole").value = "Buying"; $("fCur").value = "USD"; $("headRef").textContent = "—";
+    localStorage.removeItem("escrow_clone_state"); show(1); scrollForm();
+  };
+
+  function save(){ try{ localStorage.setItem("escrow_clone_state", JSON.stringify(state)); }catch(e){} }
+  function load(){
+    try{
+      const s = localStorage.getItem("escrow_clone_state");
+      if (!s) return;
+      state = Object.assign(state, JSON.parse(s));
+      $("fItem").value = state.item || ""; $("fPrice").value = state.price || "";
+      $("fEmail").value = state.email || ""; $("fTerms").value = state.terms || "";
+      $("fRole").value = state.role || "Buying"; $("fCur").value = state.cur || "USD";
+      if (state.ref) $("headRef").textContent = state.ref;
+      document.querySelectorAll(".seg button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.role === state.role)));
+    }catch(e){}
+  }
+  load();
+})();
+</script>
+</body>
+</html>
